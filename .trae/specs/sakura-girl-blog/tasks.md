@@ -1,0 +1,31 @@
+# Tasks
+- [x] Task 1: 创建index.html主页面结构
+  - [x] SubTask 1.1: 编写HTML骨架和开场动画
+  - [x] SubTask 1.2: 编写导航栏HTML
+  - [x] SubTask 1.3: 编写个人介绍区HTML
+  - [x] SubTask 1.4: 编写经历展示区HTML（时间线）
+  - [x] SubTask 1.5: 编写技能展示区HTML
+  - [x] SubTask 1.6: 编写作品展示区HTML
+  - [x] SubTask 1.7: 编写联系方式区HTML
+  - [x] SubTask 1.8: 编写页脚HTML
+- [x] Task 2: 创建style.css样式文件
+  - [x] SubTask 2.1: 定义CSS变量和全局样式
+  - [x] SubTask 2.2: 编写开场动画样式
+  - [x] SubTask 2.3: 编写导航栏样式（蝴蝶结装饰）
+  - [x] SubTask 2.4: 编写个人介绍区样式（头像光晕）
+  - [x] SubTask 2.5: 编写时间线样式（樱花图标）
+  - [x] SubTask 2.6: 编写技能卡片样式（渐变边框）
+  - [x] SubTask 2.7: 编写作品展示样式（拍立得效果）
+  - [x] SubTask 2.8: 编写联系方式按钮样式
+  - [x] SubTask 2.9: 编写页脚样式
+  - [x] SubTask 2.10: 编写响应式布局
+- [x] Task 3: 创建script.js交互脚本
+  - [x] SubTask 3.1: 实现樱花飘落动画逻辑
+  - [x] SubTask 3.2: 实现导航平滑滚动
+  - [x] SubTask 3.3: 实现页面滚动淡入效果
+  - [x] SubTask 3.4: 实现星星闪烁效果
+  - [x] SubTask 3.5: 实现联系方式交互
+
+# Task Dependencies
+- [Task 2] 依赖 [Task 1]，必须先完成HTML结构 - 已完成
+- [Task 3] 依赖 [Task 1, Task 2]，需要HTML和CSS完成后实现交互 - 已完成
