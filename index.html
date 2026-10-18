@@ -1,309 +1,683 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>樱花粉碎碎念 | 我的个人博客</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- 开场动画 -->
-    <div class="intro-animation" id="intro">
-        <div class="intro-sakura" id="introSakura"></div>
-        <div class="intro-text">
-            <span class="intro-char">S</span>
-            <span class="intro-char">A</span>
-            <span class="intro-char">K</span>
-            <span class="intro-char">U</span>
-            <span class="intro-char">R</span>
-            <span class="intro-char">A</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf7f2" />
+    <meta
+      name="description"
+      content="丘雯宽的个人手帐与开发者作品集。记录 AI 全栈开发、校园项目，以及生活里值得珍藏的小小灵感。"
+    />
+    <title>丘雯宽 · 樱花手帐与代码实验室</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-flower" viewBox="0 0 32 32">
+          <path
+            d="M16 12C7-3 1 10 10 16-5 24 10 33 16 22c6 11 21 2 6-6C31 10 25-3 16 12Z"
+            fill="currentColor"
+          />
+          <circle cx="16" cy="17" r="3" fill="var(--paper,#faf7f2)" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" /></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+          <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 6 9 7 9-7" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+          <path
+            d="M9 19c-5 1-5-2-7-2m14 5v-4c0-1-.4-2-1-2 4 0 7-2 7-6 0-2-1-3-2-4 0-1 0-3-1-4-2 0-4 2-4 2-2-1-5-1-7 0 0 0-2-2-4-2-1 1-1 3-1 4-1 1-2 2-2 4 0 4 3 6 7 6-.6 0-1 1-1 2v4"
+            transform="translate(1 1) scale(.9)"
+          />
+        </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+          <path d="M21 11a9 9 0 0 1-9 9c-2 0-3-.3-4-1l-5 2 1-5a9 9 0 1 1 17-5Z" />
+          <path d="M8 11h.01M12 11h.01M16 11h.01" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      </defs>
+    </svg>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+    <div class="sakura-bg" id="sakuraBg" aria-hidden="true"></div>
+    <header class="site-header" id="siteHeader">
+      <nav class="navbar" aria-label="主导航">
+        <a class="brand" href="#home"
+          ><svg class="icon" aria-hidden="true"><use href="#i-flower" /></svg
+          ><span
+            >丘雯宽<span class="brand-divider">/</span
+            ><span class="brand-note">一页小世界</span></span
+          ></a
+        >
+        <div class="nav-links" id="navLinks">
+          <span class="nav-marker" id="navMarker" aria-hidden="true"></span
+          ><a href="#home" class="active" aria-current="location">首页</a><a href="#about">关于</a
+          ><a href="#skills">技能</a><a href="#works">作品</a><a href="#experience">经历</a
+          ><a href="#contact">联系</a>
         </div>
-    </div>
-
-    <!-- 樱花飘落背景 -->
-    <div class="sakura-bg" id="sakuraBg"></div>
-    
-    <!-- 星星背景 -->
-    <div class="stars-bg" id="starsBg"></div>
-
-    <!-- 导航栏 -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-content">
-            <div class="nav-bow">
-                <div class="bow-left"></div>
-                <div class="bow-center"></div>
-                <div class="bow-right"></div>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">首页</a></li>
-                <li><a href="#about">关于我</a></li>
-                <li><a href="#experience">经历</a></li>
-                <li><a href="#skills">技能</a></li>
-                <li><a href="#works">作品</a></li>
-                <li><a href="#contact">联系</a></li>
-            </ul>
+        <button
+          class="ambient-toggle"
+          id="ambientToggle"
+          type="button"
+          aria-pressed="true"
+          title="切换飘落花瓣"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-flower" /></svg><span>花瓣：开</span>
+        </button>
+      </nav>
+    </header>
+    <main id="mainContent">
+      <section class="hero section-shell" id="home" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> A LITTLE SPACE, A LOT OF CURIOSITY</p>
+          <p class="hero-greeting">
+            你好呀，我是<span>丘雯宽</span> <span class="hand-wave" aria-hidden="true">✳</span>
+          </p>
+          <h1 id="heroTitle">
+            把热爱写进生活，<br />也写进<span class="ink-highlight">代码。</span>
+          </h1>
+          <p class="hero-description">
+            网络工程专业的探索者，AI 全栈开发的实践者。<br />在理性的代码与感性的日常之间，收集一点小小的美好。
+          </p>
+          <div class="hero-actions">
+            <a href="#works" class="button button-primary"
+              >翻翻我的作品 <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a
+            ><a href="#about" class="button button-text"
+              >先认识一下 <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+            ></a>
+          </div>
+          <div class="hero-footnote">
+            <span class="handwritten">Stay curious, keep creating.</span
+            ><span class="small-spark">✧</span><span>广州华立学院 · 网络工程</span>
+          </div>
         </div>
-    </nav>
-
-    <!-- 主内容 -->
-    <main class="main-content" id="mainContent">
-        <!-- 个人介绍区 -->
-        <section class="section home-section" id="home">
-            <div class="profile-container">
-                <div class="avatar-frame">
-                    <div class="avatar-glow"></div>
-                    <div class="avatar">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FFB7C5'/%3E%3Cstop offset='100%25' style='stop-color:%23FF69B4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='80' fill='url(%23g1)'/%3E%3Ccircle cx='100' cy='85' r='35' fill='%23FFE4E1'/%3E%3Cellipse cx='100' cy='165' rx='45' ry='30' fill='%23FFE4E1'/%3E%3C/svg%3E" alt="头像">
-                    </div>
-                </div>
-                <h1 class="name">丘雯宽</h1>
-                <p class="grade">广州华立学院 · 网络工程专业 · 大三</p>
-                <p class="motto">"用心生活，用代码创造美好 ✨"</p>
-                <div class="decoration-line">
-                    <span>✿</span>
-                </div>
+        <div class="hero-desk" aria-hidden="true">
+          <span class="desk-orbit orbit-one" aria-hidden="true"></span
+          ><span class="desk-orbit orbit-two" aria-hidden="true"></span>
+          <div class="desk-note note-top">
+            <span class="note-pin" aria-hidden="true"></span
+            ><span class="note-kicker">NOTE TO SELF</span>
+            <p>保持好奇，<br />慢慢发光。</p>
+            <span class="note-doodle" aria-hidden="true">✧</span>
+          </div>
+          <div class="journal-card">
+            <span class="tape tape-hero" aria-hidden="true"></span>
+            <div class="journal-top"><span>PERSONAL JOURNAL</span><span>VOL. 01</span></div>
+            <div class="journal-illustration">
+              <div class="illustration-grid"></div>
+              <svg class="flower-sketch" viewBox="0 0 240 230" fill="none" aria-hidden="true">
+                <path
+                  d="M111 218c5-41 13-82 8-126m-6 100c-31-2-48-19-51-40 25-2 48 14 51 40Zm5-33c29-3 43-19 45-39-26 0-44 14-45 39Z"
+                  stroke="#74866c"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M119 83C83 15 45 66 88 97c-67-4-51 59 1 37-34 56 31 74 39 20 34 48 77 4 31-28 64 5 63-57 10-40 30-55-34-65-50-3Z"
+                  fill="#edb4bd"
+                  stroke="#b85e78"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="m120 105-10-21m19 24 18-20m-18 31 27 6m-34 0 5 25m-15-30-25 11"
+                  stroke="#bd7083"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+                <circle cx="122" cy="115" r="10" fill="#e5b65f" />
+                <circle cx="119" cy="111" r="2" fill="#fff4d4" />
+                <path d="m194 39 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#c09457" />
+                <path d="m44 144 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#c09457" /></svg
+              ><span class="journal-code">&lt; growing /&gt;</span
+              ><span class="journal-seal">热爱<br />存档</span>
             </div>
-        </section>
-
-        <!-- 关于我 -->
-        <section class="section about-section" id="about">
-            <h2 class="section-title">
-                <span class="title-icon">🌸</span>
-                关于我
-                <span class="title-icon">🌸</span>
+            <div class="journal-caption">
+              <span>生活有诗，代码有光。</span><span class="handwritten">a work in bloom</span>
+            </div>
+          </div>
+          <div class="desk-note note-code">
+            <span class="code-dots"><i></i><i></i><i></i></span
+            ><code
+              ><span>const</span> life = {<br />&nbsp; curiosity: <em>Infinity</em>,<br />&nbsp;
+              joy: <em>'creating'</em><br />};</code
+            ><span class="code-caption">把想法，一点点变成现实。</span>
+          </div>
+          <span class="desk-label handwritten">a small corner of my world ↗</span
+          ><span class="desk-spark" aria-hidden="true">✦</span>
+        </div>
+        <a class="scroll-cue" href="#about"
+          ><span class="scroll-line"></span>往下翻，还有故事<span>↓</span></a
+        >
+      </section>
+      <section
+        class="about-section section-shell section-space"
+        id="about"
+        aria-labelledby="aboutTitle"
+      >
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">01 / A LITTLE ABOUT ME</p>
+            <h2 id="aboutTitle">
+              先从「你好」开始<span class="heading-flower" aria-hidden="true">✳</span>
             </h2>
-            <div class="about-content">
-                <div class="about-card">
-                    <p>嗨！我是丘雯宽～目前在广州华立学院网络工程专业读大三✨</p>
-                    <p>热爱编程，拥有两年 AI 全栈项目实战实习经验。熟练运用 Cursor、Dify、LLaMA、RAG、Agent 等 AI 开发工具与大模型应用框架，可独立完成前后端项目搭建、数据自动化处理、语音交互原型全流程落地开发。</p>
-                    <p>具备扎实的后端与数据库调优能力，熟悉 FastAPI、React、PostgreSQL、Prisma 等技术栈。☕</p>
-                </div>
-                <div class="about-tags">
-                    <span class="tag">🎨 设计与Coding</span>
-                    <span class="tag">🎵 热爱与实践</span>
-                    <span class="tag">📚 持续学习中</span>
-                    <span class="tag">💖 少女心满满</span>
-                </div>
+          </div>
+          <span class="section-margin-note handwritten">more than a few lines of code</span>
+        </div>
+        <div class="about-layout">
+          <div class="about-story paper-card reveal">
+            <span class="corner-mark" aria-hidden="true">✧</span>
+            <p class="about-lead">喜欢把脑海里的“如果”，<br />变成屏幕上的“原来真的可以”。</p>
+            <p>
+              嗨，我是丘雯宽，来自广州华立学院网络工程专业。热爱编程，也珍惜日常生活里那些细碎的灵感。
+            </p>
+            <p>
+              拥有两年 AI 全栈项目实战实习经验，熟悉 Cursor、Dify、LLaMA、RAG、Agent
+              等工具与框架，探索前后端开发、数据自动化与语音交互原型。
+            </p>
+            <p>
+              熟悉 FastAPI、React、PostgreSQL、Prisma
+              等技术栈。对我来说，写代码的快乐，来自让一个想法真正发生。
+            </p>
+            <div class="about-signoff">
+              <span class="handwritten">用心生活，用代码创造美好。</span
+              ><svg class="icon" aria-hidden="true"><use href="#i-flower" /></svg>
             </div>
-        </section>
-
-        <!-- 经历展示 -->
-        <section class="section experience-section" id="experience">
-            <h2 class="section-title">
-                <span class="title-icon">🌸</span>
-                我的经历
-                <span class="title-icon">🌸</span>
+          </div>
+          <aside class="about-aside reveal">
+            <div class="identity-note">
+              <span class="note-kicker">MY LITTLE ID CARD</span>
+              <div class="monogram">Q<span>W</span><span class="monogram-flower">✿</span></div>
+              <h3>丘雯宽</h3>
+              <p>网络工程 · AI 全栈开发</p>
+              <div class="identity-rule"></div>
+              <div class="interest-tags">
+                <span>⌘ 设计与 Coding</span><span>♫ 热爱与实践</span><span>↗ 持续学习中</span
+                ><span>♡ 收藏小美好</span>
+              </div>
+            </div>
+            <p class="aside-caption handwritten">认真写代码，也认真生活。</p>
+          </aside>
+        </div>
+      </section>
+      <section class="skills-section section-space" id="skills" aria-labelledby="skillsTitle">
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">02 / MY CREATIVE TOOLKIT</p>
+              <h2 id="skillsTitle">想法落地的小工具箱</h2>
+            </div>
+            <p class="section-description">
+              点一点带箭头的技术标签，<br />看看它在我的哪些作品里出现。
+            </p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card reveal">
+              <span class="skill-number">01</span><span class="skill-drawing">&lt;/&gt;</span>
+              <h3>搭建看得见的体验</h3>
+              <p>前端开发 / 移动开发</p>
+              <div class="skill-tags">
+                <button type="button" class="skill-tag" data-filter="vue" aria-pressed="false">
+                  Vue3 <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                ><button type="button" class="skill-tag" data-filter="react" aria-pressed="false">
+                  React
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                ><button type="button" class="skill-tag" data-filter="html" aria-pressed="false">
+                  HTML / CSS
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                ><button
+                  type="button"
+                  class="skill-tag"
+                  data-filter="electron"
+                  aria-pressed="false"
+                >
+                  Electron
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                ><span>JavaScript</span><span>微信小程序</span>
+              </div>
+              <span class="skill-card-note">把体验，藏在每一处细节里。</span>
+            </article>
+            <article class="skill-card reveal">
+              <span class="skill-number">02</span
+              ><span class="skill-drawing drawing-backend">{ }</span>
+              <h3>让背后的逻辑运转</h3>
+              <p>后端开发 / 数据与服务</p>
+              <div class="skill-tags">
+                <span>Python</span><span>FastAPI</span><span>Node.js</span><span>PostgreSQL</span
+                ><span>MySQL</span><span>Prisma</span>
+              </div>
+              <span class="skill-card-note">从一个接口，到完整的系统。</span>
+            </article>
+            <article class="skill-card reveal">
+              <span class="skill-number">03</span><span class="skill-drawing drawing-ai">✳</span>
+              <h3>和新技术一起生长</h3>
+              <p>AI 应用 / 开发工具</p>
+              <div class="skill-tags">
+                <button type="button" class="skill-tag" data-filter="ai" aria-pressed="false">
+                  AI 应用
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                ><span>RAG / Agent</span><span>LangChain</span><span>OpenAI SDK</span
+                ><span>Cursor</span><span>Claude Code</span><span>Dify</span>
+              </div>
+              <span class="skill-card-note">保持好奇，把可能变成实践。</span>
+            </article>
+          </div>
+          <div class="skill-connection" id="skillConnection" hidden>
+            <span id="skillConnectionText"></span
+            ><a href="#works"
+              >去看看关联作品 <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a
+            ><button type="button" data-filter="all" aria-label="清除技能筛选">清除 ×</button>
+          </div>
+        </div>
+      </section>
+      <section
+        class="works-section section-shell section-space"
+        id="works"
+        aria-labelledby="worksTitle"
+      >
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">03 / THINGS I'VE MADE</p>
+            <h2 id="worksTitle">把灵感，做成作品。</h2>
+          </div>
+          <span class="section-margin-note handwritten">a few things made with love ↙</span>
+        </div>
+        <div class="works-toolbar">
+          <div class="project-filters" aria-label="按技术筛选作品">
+            <button
+              class="filter-chip is-active"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              全部作品<span>04</span></button
+            ><button class="filter-chip" type="button" data-filter="vue" aria-pressed="false">
+              Vue</button
+            ><button class="filter-chip" type="button" data-filter="react" aria-pressed="false">
+              React</button
+            ><button class="filter-chip" type="button" data-filter="electron" aria-pressed="false">
+              Electron</button
+            ><button class="filter-chip" type="button" data-filter="html" aria-pressed="false">
+              HTML / CSS</button
+            ><button class="filter-chip" type="button" data-filter="ai" aria-pressed="false">
+              AI 应用
+            </button>
+          </div>
+          <p id="filterStatus" role="status" aria-live="polite" aria-atomic="true">
+            4 件作品 · 点击卡片翻开档案
+          </p>
+        </div>
+        <div class="works-grid">
+          <article
+            class="project-card reveal"
+            data-project="campus"
+            data-skills="vue frontend mobile"
+          >
+            <button
+              class="project-open"
+              type="button"
+              data-open-project="campus"
+              aria-haspopup="dialog"
+            >
+              <span class="tape" aria-hidden="true"></span
+              ><span aria-hidden="true" class="project-art art-campus"
+                ><span class="art-label">界面示意 / CONCEPT</span
+                ><span class="mini-window campus-window"
+                  ><span class="mini-top"
+                    ><span class="mini-logo">拾光</span
+                    ><span class="mini-muted">让遗失的美好，重新相遇</span></span
+                  ><span class="mini-search">⌕ &nbsp; 寻找你遗落的小美好</span
+                  ><span class="mini-categories"
+                    ><b>全部</b><span>生活物品</span><span>校园卡</span></span
+                  ><span class="mini-items"
+                    ><span
+                      ><span class="item-graphic book-graphic">Aa</span
+                      ><small>图书馆的笔记本</small></span
+                    ><span
+                      ><span class="item-graphic key-graphic">♧</span
+                      ><small>一串小小的钥匙</small></span
+                    ><span
+                      ><span class="item-graphic card-graphic">ID</span
+                      ><small>等待主人的校园卡</small></span
+                    ></span
+                  ></span
+                ><span class="project-stamp">校园<br />应用</span></span
+              ><span class="project-caption"
+                ><span class="project-meta">01 / MINI PROGRAM <span>Vue3</span></span
+                ><span class="project-title">校园失物招领小程序</span
+                ><span class="project-description">让校园里的失而复得，多一点温度。</span
+                ><span class="project-bottom"
+                  ><span class="tiny-tag">微信小程序</span
+                  ><span class="project-cta"
+                    >翻开项目档案
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" /></svg></span></span
+              ></span>
+            </button>
+          </article>
+          <article
+            class="project-card reveal"
+            data-project="assistant"
+            data-skills="react frontend ai"
+          >
+            <button
+              class="project-open"
+              type="button"
+              data-open-project="assistant"
+              aria-haspopup="dialog"
+            >
+              <span class="tape" aria-hidden="true"></span
+              ><span aria-hidden="true" class="project-art art-assistant"
+                ><span class="art-label">界面示意 / CONCEPT</span
+                ><span class="mini-window assistant-window"
+                  ><span class="assistant-sidebar"
+                    ><span class="assistant-spark">✦</span><span></span><span></span
+                    ><span></span></span
+                  ><span class="assistant-main"
+                    ><span class="mini-top"
+                      ><b>一点灵感，一起学习。</b
+                      ><span class="mini-muted">YOUR LITTLE AI COMPANION</span></span
+                    ><span class="chat-bubble user-bubble">今天，我们来学点什么？</span
+                    ><span class="chat-bubble ai-bubble"
+                      >把复杂的问题，拆成小小的进步。<span class="chat-lines"
+                        ><i></i><i></i><i></i></span></span
+                    ><span class="chat-input">写下你的好奇心 <b>↑</b></span></span
+                  ></span
+                ><span class="project-stamp">AI<br />实验</span></span
+              ><span class="project-caption"
+                ><span class="project-meta">02 / AI EXPLORATION <span>React</span></span
+                ><span class="project-title">AI 智能学习助手</span
+                ><span class="project-description">让技术成为学习路上的温柔助力。</span
+                ><span class="project-bottom"
+                  ><span class="tiny-tag">Web 应用</span
+                  ><span class="project-cta"
+                    >翻开项目档案
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" /></svg></span></span
+              ></span>
+            </button>
+          </article>
+          <article class="project-card reveal" data-project="music" data-skills="electron frontend">
+            <button
+              class="project-open"
+              type="button"
+              data-open-project="music"
+              aria-haspopup="dialog"
+            >
+              <span class="tape" aria-hidden="true"></span
+              ><span aria-hidden="true" class="project-art art-music"
+                ><span class="art-label">界面示意 / CONCEPT</span
+                ><span class="mini-window music-window"
+                  ><span class="record"><span>♪</span></span
+                  ><span class="music-info"
+                    ><span class="mini-muted">A MOMENT FOR YOURSELF</span><b>把日常调成喜欢的频率</b
+                    ><span class="music-wave"
+                      ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+                    ><span class="music-controls"
+                      >↶ &nbsp; ◀ &nbsp; <span>Ⅱ</span> &nbsp; ▶ &nbsp; ↷</span
+                    ><span class="music-progress"></span
+                    ><span class="mini-muted">01:28 <span>04:16</span></span></span
+                  ></span
+                ><span class="project-stamp">音乐<br />日常</span></span
+              ><span class="project-caption"
+                ><span class="project-meta">03 / DESKTOP APP <span>Electron</span></span
+                ><span class="project-title">音乐播放器</span
+                ><span class="project-description">给专注的时刻，也留一点旋律。</span
+                ><span class="project-bottom"
+                  ><span class="tiny-tag">桌面应用</span
+                  ><span class="project-cta"
+                    >翻开项目档案
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" /></svg></span></span
+              ></span>
+            </button>
+          </article>
+          <article class="project-card reveal" data-project="portfolio" data-skills="html frontend">
+            <button
+              class="project-open"
+              type="button"
+              data-open-project="portfolio"
+              aria-haspopup="dialog"
+            >
+              <span class="tape" aria-hidden="true"></span
+              ><span aria-hidden="true" class="project-art art-portfolio"
+                ><span class="art-label">界面示意 / CONCEPT</span
+                ><span class="mini-window portfolio-window"
+                  ><span class="mini-site-nav">QW<span>ABOUT &nbsp; WORKS &nbsp; NOTES</span></span
+                  ><span class="mini-site-content"
+                    ><span class="mini-muted">HELLO, LITTLE WORLD.</span
+                    ><b>生活有诗，<br />代码有光。</b><span class="mini-site-line"></span
+                    ><span class="mini-site-button">一起探索 ↗</span></span
+                  ><svg class="icon mini-site-flower" aria-hidden="true">
+                    <use href="#i-flower" /></svg></span
+                ><span class="project-stamp">个人<br />表达</span></span
+              ><span class="project-caption"
+                ><span class="project-meta">04 / PERSONAL SPACE <span>HTML · CSS</span></span
+                ><span class="project-title">个人作品集网站</span
+                ><span class="project-description">在互联网的一角，种下自己的小花园。</span
+                ><span class="project-bottom"
+                  ><span class="tiny-tag">静态网站</span
+                  ><span class="project-cta"
+                    >翻开项目档案
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" /></svg></span></span
+              ></span>
+            </button>
+          </article>
+        </div>
+        <p class="works-footnote">✧ 封面为界面示意，记录的是想法，也是在成长的自己。</p>
+      </section>
+      <section
+        class="experience-section section-space"
+        id="experience"
+        aria-labelledby="experienceTitle"
+      >
+        <div class="section-shell experience-layout">
+          <div class="experience-intro reveal">
+            <p class="eyebrow">04 / CHAPTERS ALONG THE WAY</p>
+            <h2 id="experienceTitle">
+              每一段经历，<br />都是新的<span class="ink-highlight">一页。</span>
             </h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-icon">🌸</div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2024.07 - 2024.09</span>
-                        <h3>AI全栈开发工程师</h3>
-                        <p>参与公司内部数据管理平台的全栈开发，承接前端数据看板与后端业务接口的编码工作，覆盖数据标注、样本管理、任务调度3个核心业务模块
-  基于FastAPI开发自动化数据处理接口，结合Pandas实现多维度数据清洗与统计分析，替代传统人工Excel处理流程，单批次数据处理效率提升70%
- 落地AI驱动的全栈开发工作流，通过高精度结构化Prompt生成可运行代码，配合SonarQube AI完成代码缺陷检测与性能重构，平台线上bug率下降25%</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon">🌸</div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2024.10 - 2024.12</span>
-                        <h3>互联网+创新创业大赛</h3>
-                        <p>作为项目负责人，带领5人团队开发"校园失物招领小程序"，获得校级奖项。</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon">🌸</div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2025.07 - 2025.09</span>
-                        <h3>大学生创新创业训练项目</h3>
-                        <p>主持省级项目"基于AI的智能学习助手"，负责前端开发与UI设计，项目成功结项并获得优秀。</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon">🌸</div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2022.09 - 2023.01</span>
-                        <h3>AI开发工程师</h3>
-                        <p>基于公司自研语音Agent系统，协助快速搭建3款创新语音交互产品原型，参与语音识别、语义理解、对话管理等AI模块的集成与局部优化，将语音指令响应延迟降低18%
-  独立负责前端交互页面与Node.js后端服务的开发，基于React搭建可视化操作面板，优化API通信流程，实现AI模型、语音处理模块与应用系统的稳定对接
- 运用Cursor等AI编程工具落地Spec Coding开发流程，将原本2周的用户数据CRUD模块开发周期压缩至3天，输出的代码通过单元测试覆盖率达92%
- 协助团队完成PostgreSQL数据库表结构设计与Prisma ORM适配，优化高频查询场景的索引策略，数据查询效率提升40%</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon">🌸</div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2025.09 - 2026.07</span>
-                        <h3>校学生会主席</h3>
-                        <p>织战略与统筹：全面领导校学生会整体工作 ，统筹管理旗下5个职能部门及超过50名成员。制定并推行学生会年度工作规划与内部管理制度 ，通过优化例会流程和项目责任制 ，将跨部门协作效率提升约20%。
-  大型活动总指挥：作为总负责人 ，成功策划并指挥了迎新晚会 、毕业典礼等3场全校性大型活动。</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-
-        <!-- 技能展示 -->
-        <section class="section skills-section" id="skills">
-            <h2 class="section-title">
-                <span class="title-icon">🌸</span>
-                我的技能
-                <span class="title-icon">🌸</span>
-            </h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">💻</div>
-                    <h3>前端开发</h3>
-                    <p>HTML / CSS / JavaScript / Vue / React</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🎨</div>
-                    <h3>AI编程工具</h3>
-                    <p>Cursor、Claude Code</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🖥️</div>
-                    <h3>后端开发</h3>
-                    <p>Node.js / Python / MySQL</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 75%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">📱</div>
-                    <h3>移动开发</h3>
-                    <p>微信小程序 / React Native</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 70%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🎵</div>
-                    <h3>数据库</h3>
-                    <p>PostgreSQL、MongoDB、Redis</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 80%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">✏️</div>
-                    <h3>AI技术</h3>
-                    <p>OpenAI SDK、LangChain、RAG、Embedding、Tokenizer、模型微调</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 75%"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 作品展示 -->
-        <section class="section works-section" id="works">
-            <h2 class="section-title">
-                <span class="title-icon">🌸</span>
-                我的作品
-                <span class="title-icon">🌸</span>
-            </h2>
-            <div class="works-grid">
-                <div class="work-card">
-                    <div class="polaroid">
-                        <div class="polaroid-img" style="background: linear-gradient(135deg, #FFB7C5, #FF69B4);">
-                            <span class="polaroid-emoji">🏠</span>
-                        </div>
-                        <div class="polaroid-caption">
-                            <h3>校园失物招领小程序</h3>
-                            <p>微信小程序 · Vue3</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="work-card">
-                    <div class="polaroid">
-                        <div class="polaroid-img" style="background: linear-gradient(135deg, #98FB98, #00CED1);">
-                            <span class="polaroid-emoji">🤖</span>
-                        </div>
-                        <div class="polaroid-caption">
-                            <h3>AI智能学习助手</h3>
-                            <p>Web应用 · React</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="work-card">
-                    <div class="polaroid">
-                        <div class="polaroid-img" style="background: linear-gradient(135deg, #DDA0DD, #9370DB);">
-                            <span class="polaroid-emoji">🎵</span>
-                        </div>
-                        <div class="polaroid-caption">
-                            <h3>音乐播放器</h3>
-                            <p>桌面应用 · Electron</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="work-card">
-                    <div class="polaroid">
-                        <div class="polaroid-img" style="background: linear-gradient(135deg, #FFD700, #FFA500);">
-                            <span class="polaroid-emoji">📸</span>
-                        </div>
-                        <div class="polaroid-caption">
-                            <h3>个人作品集网站</h3>
-                            <p>静态网页 · HTML/CSS</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 联系方式 -->
-        <section class="section contact-section" id="contact">
-            <h2 class="section-title">
-                <span class="title-icon">🌸</span>
-                联系我
-                <span class="title-icon">🌸</span>
-            </h2>
-            <div class="contact-content">
-                <p class="contact-intro">如果你也想交一个喜欢樱花和代码的朋友，就来联系我吧～ ✨</p>
-                <div class="contact-buttons">
-                    <button class="contact-btn" data-info="2854872321@qq.com">
-                        <span class="btn-icon">📧</span>
-                        <span>邮箱</span>
-                    </button>
-                    <button class="contact-btn" data-info="https://github.com/sakura-girl">
-                        <span class="btn-icon">🐙</span>
-                        <span>GitHub</span>
-                    </button>
-                    <button class="contact-btn" data-info="https://gitee.com/sakura-girl">
-                        <span class="btn-icon">🐱</span>
-                        <span>Gitee</span>
-                    </button>
-                    <button class="contact-btn" data-info="19022093839">
-                        <span class="btn-icon">💬</span>
-                        <span>微信</span>
-                    </button>
-                </div>
-            </div>
-        </section>
+            <p>在项目里实践，在协作中成长。<br />把走过的路，认真地存档。</p>
+            <span class="experience-stamp">持续<br />生长中</span
+            ><span class="handwritten">still learning, still becoming.</span>
+          </div>
+          <div class="timeline">
+            <details class="timeline-item reveal" open>
+              <summary>
+                <span class="timeline-dot" aria-hidden="true"></span
+                ><span class="timeline-date">2025.09 — 2026.07</span
+                ><span class="timeline-heading"
+                  ><span>校学生会主席</span
+                  ><span class="expand-icon" aria-hidden="true">+</span></span
+                ><span class="timeline-teaser"
+                  >组织战略与统筹：全面领导校学生会整体工作
+                  ，统筹管理旗下5个职能部门及超过50名成员。制定并推行学生会年度工作规划与内部管理制度
+                  ，…</span
+                ><span class="details-hint">展开这页经历</span>
+              </summary>
+              <div class="timeline-body">
+                <p>
+                  组织战略与统筹：全面领导校学生会整体工作
+                  ，统筹管理旗下5个职能部门及超过50名成员。制定并推行学生会年度工作规划与内部管理制度
+                  ，通过优化例会流程和项目责任制 ，将跨部门协作效率提升约20%。
+                </p>
+                <p>
+                  大型活动总指挥：作为总负责人 ，成功策划并指挥了迎新晚会
+                  、毕业典礼等3场全校性大型活动。
+                </p>
+              </div>
+            </details>
+            <details class="timeline-item reveal">
+              <summary>
+                <span class="timeline-dot" aria-hidden="true"></span
+                ><span class="timeline-date">2025.07 — 2025.09</span
+                ><span class="timeline-heading"
+                  ><span>大学生创新创业训练项目</span
+                  ><span class="expand-icon" aria-hidden="true">+</span></span
+                ><span class="timeline-teaser"
+                  >主持省级项目&quot;基于AI的智能学习助手&quot;，负责前端开发与UI设计，项目成功结项并获得优秀。</span
+                ><span class="details-hint">展开这页经历</span>
+              </summary>
+              <div class="timeline-body">
+                <p>
+                  主持省级项目&quot;基于AI的智能学习助手&quot;，负责前端开发与UI设计，项目成功结项并获得优秀。
+                </p>
+              </div>
+            </details>
+            <details class="timeline-item reveal">
+              <summary>
+                <span class="timeline-dot" aria-hidden="true"></span
+                ><span class="timeline-date">2024.10 — 2024.12</span
+                ><span class="timeline-heading"
+                  ><span>互联网+创新创业大赛</span
+                  ><span class="expand-icon" aria-hidden="true">+</span></span
+                ><span class="timeline-teaser"
+                  >作为项目负责人，带领5人团队开发&quot;校园失物招领小程序&quot;，获得校级奖项。</span
+                ><span class="details-hint">展开这页经历</span>
+              </summary>
+              <div class="timeline-body">
+                <p>作为项目负责人，带领5人团队开发&quot;校园失物招领小程序&quot;，获得校级奖项。</p>
+              </div>
+            </details>
+            <details class="timeline-item reveal">
+              <summary>
+                <span class="timeline-dot" aria-hidden="true"></span
+                ><span class="timeline-date">2024.07 — 2024.09</span
+                ><span class="timeline-heading"
+                  ><span>AI全栈开发工程师</span
+                  ><span class="expand-icon" aria-hidden="true">+</span></span
+                ><span class="timeline-teaser"
+                  >参与公司内部数据管理平台的全栈开发，承接前端数据看板与后端业务接口的编码工作，覆盖数据标注、样本管理、任务调度3个核心业务模块</span
+                ><span class="details-hint">展开这页经历</span>
+              </summary>
+              <div class="timeline-body">
+                <p>
+                  参与公司内部数据管理平台的全栈开发，承接前端数据看板与后端业务接口的编码工作，覆盖数据标注、样本管理、任务调度3个核心业务模块
+                </p>
+                <p>
+                  基于FastAPI开发自动化数据处理接口，结合Pandas实现多维度数据清洗与统计分析，替代传统人工Excel处理流程，单批次数据处理效率提升70%
+                </p>
+                <p>
+                  落地AI驱动的全栈开发工作流，通过高精度结构化Prompt生成可运行代码，配合SonarQube
+                  AI完成代码缺陷检测与性能重构，平台线上bug率下降25%
+                </p>
+              </div>
+            </details>
+            <details class="timeline-item reveal">
+              <summary>
+                <span class="timeline-dot" aria-hidden="true"></span
+                ><span class="timeline-date">2022.09 — 2023.01</span
+                ><span class="timeline-heading"
+                  ><span>AI开发工程师</span
+                  ><span class="expand-icon" aria-hidden="true">+</span></span
+                ><span class="timeline-teaser"
+                  >基于公司自研语音Agent系统，协助快速搭建3款创新语音交互产品原型，参与语音识别、语义理解、对话管理等AI模块的集成与局部优化，将…</span
+                ><span class="details-hint">展开这页经历</span>
+              </summary>
+              <div class="timeline-body">
+                <p>
+                  基于公司自研语音Agent系统，协助快速搭建3款创新语音交互产品原型，参与语音识别、语义理解、对话管理等AI模块的集成与局部优化，将语音指令响应延迟降低18%
+                </p>
+                <p>
+                  独立负责前端交互页面与Node.js后端服务的开发，基于React搭建可视化操作面板，优化API通信流程，实现AI模型、语音处理模块与应用系统的稳定对接
+                </p>
+                <p>
+                  运用Cursor等AI编程工具落地Spec
+                  Coding开发流程，将原本2周的用户数据CRUD模块开发周期压缩至3天，输出的代码通过单元测试覆盖率达92%
+                </p>
+                <p>
+                  协助团队完成PostgreSQL数据库表结构设计与Prisma
+                  ORM适配，优化高频查询场景的索引策略，数据查询效率提升40%
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section
+        class="contact-section section-shell section-space"
+        id="contact"
+        aria-labelledby="contactTitle"
+      >
+        <div class="contact-paper reveal">
+          <span class="contact-postmark" aria-hidden="true">LET'S<br />CONNECT<span>✿</span></span>
+          <p class="eyebrow">05 / SAY HELLO</p>
+          <h2 id="contactTitle">下一段故事，<br />也许从一句你好开始。</h2>
+          <p class="contact-description">
+            关于代码、创意，或是一点生活里的小美好，<br />都很期待和你聊一聊。
+          </p>
+          <div class="contact-buttons">
+            <button
+              type="button"
+              class="contact-btn"
+              data-copy="2854872321@qq.com"
+              data-label="邮箱"
+            >
+              <span class="contact-icon"
+                ><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></span
+              ><span class="contact-btn-label">给我写信<span>2854872321@qq.com</span></span
+              ><svg class="icon contact-arrow" aria-hidden="true">
+                <use href="#i-external" />
+              </svg></button
+            ><a
+              class="contact-btn"
+              href="https://github.com/Qiu-12-wen"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span class="contact-icon"
+                ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></span
+              ><span class="contact-btn-label">GitHub<span>一起看看代码</span></span
+              ><svg class="icon contact-arrow" aria-hidden="true">
+                <use href="#i-external" /></svg></a
+            ><button type="button" class="contact-btn" data-copy="19022093839" data-label="微信">
+              <span class="contact-icon"
+                ><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></span
+              ><span class="contact-btn-label">微信聊聊<span>点击复制微信号</span></span
+              ><svg class="icon contact-arrow" aria-hidden="true"><use href="#i-external" /></svg>
+            </button>
+          </div>
+          <span class="contact-signature handwritten">See you in the next little adventure.</span>
+        </div>
+      </section>
     </main>
-
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-rabbit">
-                <span>🐰</span>
-            </div>
-            <p class="copyright">© 2026 樱花粉碎碎念 · 用心制作 ✨</p>
-            <p class="footer-text">欢迎来到我的小世界，愿你的每一天都像樱花一样美好</p>
-        </div>
+    <footer class="footer section-shell">
+      <a class="footer-brand" href="#home"
+        ><svg class="icon" aria-hidden="true"><use href="#i-flower" /></svg>丘雯宽的樱花手帐</a
+      >
+      <p>© <span id="copyrightYear">2026</span> · 用心生活，用代码创造美好。</p>
+      <a class="back-top" href="#home">回到这一页的开始 ↑</a>
     </footer>
-
-    <script src="script.js"></script>
-</body>
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-layout">
+        <button type="button" class="dialog-close" id="dialogClose" aria-label="关闭项目档案">
+          ×
+        </button>
+        <div class="dialog-preview" id="dialogPreview" aria-hidden="true"></div>
+        <div class="dialog-content">
+          <p class="eyebrow" id="dialogEyebrow"></p>
+          <h2 id="dialogTitle"></h2>
+          <p class="dialog-description" id="dialogDescription"></p>
+          <div class="dialog-tags" id="dialogTags"></div>
+          <div class="dialog-records" id="dialogRecords"></div>
+          <div class="dialog-actions" id="dialogActions"></div>
+        </div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript
+      ><style>
+        .ambient-toggle {
+          display: none;
+        }
+      </style></noscript
+    >
+  </body>
 </html>
